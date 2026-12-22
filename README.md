@@ -11,6 +11,14 @@ Submitted to: Sir Bilal Ahmad Baig
 
 ![System architecture](figures/architecture.png)
 
+## Live website
+
+**https://hxsageterrius.github.io/smart-home-iot-dashboard/**
+
+Open it, click **Device tokens**, paste each room's Blynk Auth Token once
+(saved only in your browser), start the Velxio simulation — live data,
+switches, chart and AI insights update every 2 seconds.
+
 ## How it works
 
 ```
@@ -74,8 +82,8 @@ and one actionable suggestion.
 ```
 sketch/SmartHome_Blynk.ino   ESP32 Arduino sketch (one per room, change token + room name)
 webapp/                      React + Vite live dashboard (Blynk HTTP API)
-docs/SETUP_GUIDE.md          Blynk template + Velxio wiring step by step
-docs/DEMO_AND_VIVA.md        Demo flow and viva Q&A
+guides/SETUP_GUIDE.md          Blynk template + Velxio wiring step by step
+guides/DEMO_AND_VIVA.md        Demo flow and viva Q&A
 figures/architecture.png     System architecture diagram
 ```
 
@@ -96,7 +104,7 @@ Production build: `npm run build` (output in `webapp/dist/`).
 ## Run the simulation
 
 1. Create the Blynk template, datastreams, event, dashboard and three devices
-   (exact steps in `docs/SETUP_GUIDE.md`).
+   (exact steps in `guides/SETUP_GUIDE.md`).
 2. In Velxio, add a virtual ESP32 with DHT11 (GPIO 4), LDR (GPIO 34),
    PIR (GPIO 27), light LED/relay (GPIO 2), fan LED/relay (GPIO 5),
    door-lock LED (GPIO 18).
