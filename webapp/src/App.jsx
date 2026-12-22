@@ -13,9 +13,9 @@ const ROOMS = [
 
 function useTokens() {
   const [tokens, setTokens] = useState(() => ({
-    living: localStorage.getItem("tok-living") || "",
-    bedroom: localStorage.getItem("tok-bedroom") || "",
-    kitchen: localStorage.getItem("tok-kitchen") || "",
+    living: localStorage.getItem("tok-living") || "5cfFL-hcjO3XA5D_9E0-Buvvnw_T-YsI",
+    bedroom: localStorage.getItem("tok-bedroom") || "k359bleB2WeuHD_8AZRFd-cnF9HWZvIA",
+    kitchen: localStorage.getItem("tok-kitchen") || "UIWwB5elHNt3oRJ4KDSO_sXItS9WagAm",
   }));
   const save = (next) => {
     Object.entries(next).forEach(([k, v]) =>
