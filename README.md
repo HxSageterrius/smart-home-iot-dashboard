@@ -37,6 +37,25 @@ No physical hardware: the 2-person team rule for this course is software only.
 - History graphs (Blynk chart) and a daily usage report with estimated PKR cost
   (light 12 W, fan 75 W, tariff PKR 55/unit — calculated from simulated on-time)
 
+## AI layer (on-device ML)
+
+`webapp/src/ai.js` adds lightweight machine learning that runs entirely in
+the browser on the live datastream history — no server, no API key, the model
+retrains on every new reading:
+
+- **Temperature forecasting** — linear regression on the last 2 minutes of
+  readings predicts the temperature 5 minutes ahead, with trend
+  (rising / stable / falling, °C per minute).
+- **Anomaly detection** — z-score against each room's own recent behaviour
+  flags sudden spikes (possible fire or sensor fault) and drops
+  (door/window left open).
+- **Smart automation advice** — forecast-aware recommendations, e.g. turn
+  the fan ON *before* crossing 30 °C, or switch the light OFF when daylight
+  is enough, with the estimated PKR saving.
+
+Each room card shows an **AI insights** panel with the forecast, any anomaly,
+and one actionable suggestion.
+
 ## Datastreams
 
 | Pin | Name | Direction |

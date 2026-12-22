@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import { analyzeRoom } from "./ai.js";
 
 // Blynk Cloud HTTP API (region SGP1). Velxio simulation feeds Blynk;
 // this React app reads/writes the same datastreams live.
@@ -153,8 +154,31 @@ function RoomCard({ room, token }) {
         })}
       </div>
       {t > 35 && <div className="alert">High temperature alert — above 35 °C</div>}
+      <AiPanel history={history} temp={t} light={l}
+               fanOn={!!Number(data.v4 || 0)} lightOn={!!Number(data.v3 || 0)} />
       <TempChart history={history} />
     </section>
+  );
+}
+
+function AiPanel({ history, temp, light, fanOn, lightOn }) {
+  const { forecast, anomaly, advice } = analyzeRoom({
+    history, temp, light, fanOn, lightOn,
+  });
+  return (
+    <div className="ai">
+      <div className="ai-head">AI insights <span>on-device ML · retrains on live data</span></div>
+      {forecast && (
+        <div className="ai-row">
+          Forecast in {forecast.minutesAhead} min:{" "}
+          <b>{forecast.predicted.toFixed(1)} °C</b> · trend {forecast.trend} (
+          {forecast.perMinute >= 0 ? "+" : ""}
+          {forecast.perMinute.toFixed(2)} °C/min)
+        </div>
+      )}
+      {anomaly?.anomaly && <div className="ai-row warn">{anomaly.message}</div>}
+      <div className={`ai-row ${advice.level}`}>{advice.text}</div>
+    </div>
   );
 }
 

@@ -30,3 +30,9 @@ button:hover{border-color:var(--acc)}
 .settings label{display:block;font-size:13px;color:var(--mut);margin:10px 0}
 .settings input{width:100%;background:#0e1626;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:9px;font-family:ui-monospace,monospace;font-size:13px;margin-top:4px}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:16px}
+
+.ai{margin-top:12px;background:#0e1a24;border:1px solid #164e4a;border-radius:10px;padding:12px}
+.ai-head{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:6px}
+.ai-head span{color:var(--mut);font-weight:400;font-size:11px;margin-left:6px}
+.ai-row{font-size:13px;margin-top:4px}
+.ai-row.warn{color:#fcd34d}.ai-row.alert{color:#fecaca}.ai-row.save{color:#86efac}
